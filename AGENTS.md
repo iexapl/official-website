@@ -11,8 +11,8 @@
 - **项目**：AXLTeco Limited 官网，面向西非（重点尼日利亚）市场的建筑智能化、弱电系统工程、软件、硬件与解决方案营销站。
 - **技术**：纯 HTML + CSS + 原生 JavaScript。无框架、无打包器、无依赖安装、无测试套件。
 - **语言**：`zh`（源语言）、`en`、`fr`。每个语言 50 个页面，共 150 个页面，目录与文件名完全镜像。
-- **入口**：根 `index.html` 立即跳转到 `zh/index.html`。
-- **部署**：GitHub Pages，仓库根即站点根，`master` 为发布分支，公开地址 `https://iexapl.github.io/official-website/`。
+- **入口**：根 `index.html` 根据浏览器语言跳转到 `zh/index.html`、`fr/index.html` 或 `en/index.html`；无匹配时默认 `en`。
+- **部署**：GitHub Pages，仓库根即站点根，`master` 为发布分支，公开地址 `http://www.axlteco.com/`。
 - **本地预览**：`npx serve .`，打开 `http://localhost:3000/zh/index.html`。
 - **改内容**：zh / en / fr 三处同改，同一提交完成。
 - **改菜单**：全站 150 个页面一起改（导航没有模板/include）。
@@ -198,17 +198,17 @@ diff <(cd zh && find . -name '*.html' | sort) <(cd fr && find . -name '*.html' |
 <html lang="zh">
 <head>
   <meta charset="utf-8">
-  <link rel="alternate" hreflang="zh" href="/official-website/zh/hardware/camera.html">
-  <link rel="alternate" hreflang="en" href="/official-website/en/hardware/camera.html">
-  <link rel="alternate" hreflang="fr" href="/official-website/fr/hardware/camera.html">
-  <link rel="alternate" hreflang="x-default" href="/official-website/en/hardware/camera.html">
+  <link rel="alternate" hreflang="zh" href="/zh/hardware/camera.html">
+  <link rel="alternate" hreflang="en" href="/en/hardware/camera.html">
+  <link rel="alternate" hreflang="fr" href="/fr/hardware/camera.html">
+  <link rel="alternate" hreflang="x-default" href="/en/hardware/camera.html">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>视频监控设备 | AXLTeco Limited</title>
   <meta name="description" content="……50–80 字，本地化……">
   <meta name="keywords" content="……沿用同页既有搜索词……">
   <link rel="stylesheet" href="../../style.css">
   <script src="../../assets/lucide/lucide.min.js" defer></script>
-  <link rel="canonical" href="https://iexapl.github.io/official-website/zh/hardware/camera.html">
+  <link rel="canonical" href="http://www.axlteco.com/zh/hardware/camera.html">
   <!-- OG：title / description / image / url / locale / type / site_name -->
   <!-- Twitter：card / title / description / image -->
   <!-- JSON-LD Organization（复制现有块，不要改字段） -->
@@ -218,12 +218,12 @@ diff <(cd zh && find . -name '*.html' | sort) <(cd fr && find . -name '*.html' |
 
 规则：
 
-- `hreflang` 与 `canonical` 用**站点绝对路径** `/official-website/...`；样式、脚本、图片、favicon 用**相对路径**。
+- `hreflang` 用根相对路径 `/zh/...`、`/en/...`、`/fr/...`；`canonical`、OG/Twitter URL 用完整官方域名 `http://www.axlteco.com/...`；样式、脚本、图片、favicon 用相对路径。
 - `x-default` 统一指向 `en` 对应页。
 - `og:locale`：`zh_CN` / `en_US` / `fr_FR`。
 - 标题格式：`<页面名> | AXLTeco Limited`。
 - 描述：中文 50–80 字；英文/法文等义长度。用于首屏导语、列表页简介和 SEO。
-- 默认 OG 图：`https://iexapl.github.io/official-website/images/home-extra-strength.jpg`；有页面主视觉时可换用该页概览图。
+- 默认 OG 图：`http://www.axlteco.com/images/home-extra-strength.jpg`；有页面主视觉时可换用该页概览图。
 - 真实内容页不要加 `noindex`；只有根跳转页和 404 页有 `noindex, follow`。
 - 部分硬件页、全部解决方案页在 `<head>` 末尾有页面级 `<style>`（如页签按钮、痛点卡片居中）。复制页面时连同该 `<style>` 一起复制，不要随意删。
 
@@ -565,7 +565,7 @@ diff <(cd zh && find . -name '*.html' | sort) <(cd fr && find . -name '*.html' |
   - 更新所有内链、导航、页脚、语言切换、`hreflang`、`canonical`；
   - 在 `404.html` 的 `redirectMap` 增加「旧文件名 → 新路径」；
   - 更新 `sitemap.xml`。
-- 根 `index.html` 只负责跳转；如果默认语言改变，同时更新 meta refresh、JS 跳转、canonical 和页面上的语言链接。
+- 根 `index.html` 根据 `navigator.languages` 选择 `zh` / `fr` / `en`，默认 `en`；没有 meta refresh。调整默认语言时，同步更新内联 JS、canonical 和页面上的语言链接。
 - `sitemap.xml` 当前为手工维护，不是构建生成物；不要指望脚本自动同步。
 
 ---
@@ -627,8 +627,9 @@ const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?
 const files=["zh","en","fr"].flatMap(walk);let bad=[];
 for(const f of files){const s=fs.readFileSync(f,"utf8");
 for(const m of s.matchAll(/(?:src|href)="([^"]+)"/g)){const u=m[1];
-if(/^(https?:|mailto:|javascript:|#|\/official-website)/.test(u))continue;
-const p=path.normalize(path.join(path.dirname(f),u.split("?")[0].split("#")[0]));
+if(/^(https?:|mailto:|javascript:|#)/.test(u))continue;
+const clean=u.split("?")[0].split("#")[0];
+const p=clean.startsWith("/")?clean.slice(1):path.normalize(path.join(path.dirname(f),clean));
 if(!fs.existsSync(p))bad.push(f+" -> "+u);}}
 console.log(bad.length?bad.join("\n"):"OK: no broken local links");
 '

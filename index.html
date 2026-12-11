@@ -6,10 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="AXLTeco Limited — connecting global technology with African development. Professional building intelligence and ELV system engineering services." />
   <title>AXLTeco Limited</title>
-  <meta http-equiv="refresh" content="0; url=./zh/index.html">
   <meta name="facebook-domain-verification" content="izdh4mgq0d3pqxh3fi0yytotapq2w1" />
-  <link rel="canonical" href="https://iexapl.github.io/official-website/zh/index.html">
-  <script>window.location.href = './zh/index.html';</script>
+  <link rel="canonical" href="http://www.axlteco.com/en/index.html">
+  <script>
+    (function () {
+      var preferred = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : [navigator.language || 'en'];
+      var lang = 'en';
+      for (var i = 0; i < preferred.length; i++) {
+        var code = String(preferred[i] || '').toLowerCase();
+        if (code.indexOf('zh') === 0) { lang = 'zh'; break; }
+        if (code.indexOf('fr') === 0) { lang = 'fr'; break; }
+        if (code.indexOf('en') === 0) { lang = 'en'; break; }
+      }
+      window.location.replace('./' + lang + '/index.html' + window.location.search + window.location.hash);
+    })();
+  </script>
   <style>
     body { font-family: system-ui, sans-serif; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
     .redirect-box { text-align: center; }
@@ -17,8 +30,8 @@
   </style>
   <meta property="og:title" content="AXLTeco Limited" />
   <meta property="og:description" content="AXLTeco Limited — connecting global technology with African development." />
-  <meta property="og:image" content="https://iexapl.github.io/official-website/images/home-extra-strength.jpg" />
-  <meta property="og:url" content="https://iexapl.github.io/official-website/" />
+  <meta property="og:image" content="http://www.axlteco.com/images/home-extra-strength.jpg" />
+  <meta property="og:url" content="http://www.axlteco.com/" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,7 +39,8 @@
 </head>
 <body>
   <div class="redirect-box">
-    <p>Redirecting to <a href="./zh/index.html">AXLTeco Limited</a>...</p>
+    <p>Redirecting based on your browser language…</p>
+    <noscript><p>JavaScript is disabled. Please choose a language below.</p></noscript>
     <p><a href="./zh/index.html">中文站</a> | <a href="./en/index.html">English</a> | <a href="./fr/index.html">Français</a></p>
   </div>
 </body>
